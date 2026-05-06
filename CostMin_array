@@ -1,0 +1,62 @@
+import java.util.*;
+
+public class Main {
+
+    public static long minOperations(int[] arr, int k) {
+        int n = arr.length;
+
+        // If k = 0, all elements must already be equal
+        if (k == 0) {
+            for (int i = 1; i < n; i++) {
+                if (arr[i] != arr[0]) {
+                    return -1;
+                }
+            }
+            return 0;
+        }
+
+        // Check feasibility:
+        // All elements must have same remainder when divided by k
+        int rem = ((arr[0] % k) + k) % k;
+
+        for (int num : arr) {
+            int currRem = ((num % k) + k) % k;
+
+            if (currRem != rem) {
+                return -1;
+            }
+        }
+
+        // Sort array
+        Arrays.sort(arr);
+
+        // Median minimizes total operations
+        int target = arr[n / 2];
+
+        long operations = 0;
+
+        for (int num : arr) {
+            operations += Math.abs(num - target) / k;
+        }
+
+        return operations;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int k = sc.nextInt();
+
+        System.out.println(minOperations(arr, k));
+
+        sc.close();
+    }
+}
